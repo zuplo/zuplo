@@ -50,6 +50,7 @@ export const context: ZuploContext = {
     return new Response("OK");
   },
   waitUntil: (promise: Promise<any>) => {},
+  addPreRequestHandler: (handler, options) => {},
   addResponseSendingFinalHook: (hook) => {},
   addResponseSendingHook: (hook) => {},
   addEventListener: (type, handler, options) => {},

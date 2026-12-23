@@ -14,5 +14,12 @@
   "devDependencies": {
     "@types/node": "^24",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "@swc/core": true,
+    "deno": true,
+    "esbuild": true,
+    "fsevents": true,
+    "workerd": true
   }
 }

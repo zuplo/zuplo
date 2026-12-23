@@ -22,5 +22,12 @@
     "sinon": "^22",
     "typescript": "^5",
     "undici": "^5.23.0"
+  },
+  "allowScripts": {
+    "@swc/core": true,
+    "deno": true,
+    "esbuild": true,
+    "fsevents": true,
+    "workerd": true
   }
 }

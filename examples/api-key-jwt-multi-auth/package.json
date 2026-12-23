@@ -18,5 +18,12 @@
   },
   "workspaces": [
     "docs"
-  ]
+  ],
+  "allowScripts": {
+    "@swc/core": true,
+    "deno": true,
+    "esbuild": true,
+    "fsevents": true,
+    "workerd": true
+  }
 }

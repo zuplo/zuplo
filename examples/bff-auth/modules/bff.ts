@@ -292,7 +292,7 @@ async function getSessionState(request: Request): Promise<SessionState> {
   }
 
   // Check if session is expired
-  if (sessionState.expires_on > Date.now()) {
+  if (sessionState.expires_on <= Date.now()) {
     if (sessionState.refresh_token) {
       // If we have a refresh token, we can renew the session
       const data = {
@@ -301,15 +301,16 @@ async function getSessionState(request: Request): Promise<SessionState> {
         refresh_token: sessionState.refresh_token,
       };
       const tokenResponse = await fetchToken(data);
-      const newSessionState = {
+      const newSessionState: SessionState = {
         ...sessionState,
+        ...tokenResponse,
         expires_on: Date.now() + tokenResponse.expires_in * 1000,
-        tokenResponse,
       };
       await storageApi(
         `/set/${sessionId}?EX=${tokenResponse.expires_in - EXPIRE_OFFSET}`,
         newSessionState
       );
+      return newSessionState;
     } else {
       await storageApi(`/delete/${sessionId}`);
       throw new BffError("Session expired");
